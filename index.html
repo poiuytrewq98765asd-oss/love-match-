@@ -1,93 +1,108 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#160d2b">
-  <meta name="description" content="اختبار توافق ممتع بين شخصين — Love Match">
-  <link rel="manifest" href="manifest.json">
-  <title>Love Match | اكتشفوا التوافق</title>
-  <style>
-    @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap');
-    :root{--pink:#ff4f91;--pink2:#ff78ad;--purple:#9b6cff;--ink:#211735;--muted:#887c9e;--card:rgba(255,255,255,.94)}
-    *{box-sizing:border-box} body{margin:0;min-height:100vh;font-family:'Cairo',Tahoma,Arial,sans-serif;color:#fff;background:radial-gradient(circle at 15% 15%,#5d286f 0,transparent 32%),radial-gradient(circle at 90% 85%,#7d245f 0,transparent 30%),linear-gradient(145deg,#160d2b,#29133f 55%,#41183f);overflow-x:hidden}
-    .float{position:fixed;opacity:.16;pointer-events:none;animation:float 8s ease-in-out infinite;font-size:24px}.f1{top:12%;left:8%}.f2{top:68%;left:5%;animation-delay:2s}.f3{right:7%;top:20%;animation-delay:3s}.f4{right:10%;bottom:8%;animation-delay:1s}@keyframes float{50%{transform:translateY(-22px) rotate(12deg)}}
-    .wrap{width:min(100% - 28px,570px);margin:0 auto;padding:28px 0 44px}.top{text-align:center;margin:10px 0 22px}.logo{width:64px;height:64px;border-radius:22px;display:grid;place-items:center;margin:0 auto 10px;background:linear-gradient(135deg,var(--pink),var(--purple));box-shadow:0 12px 35px #ff4f9144;font-size:30px}.top h1{font-size:clamp(28px,7vw,40px);margin:0;font-weight:900;letter-spacing:-1px}.top h1 span{color:#ff8ab7}.top p{color:#d8c9e5;margin:5px 0 0;font-size:14px}
-    .panel{background:var(--card);color:var(--ink);border:1px solid #ffffffaa;border-radius:28px;padding:clamp(19px,5vw,30px);box-shadow:0 24px 70px #09031366;backdrop-filter:blur(12px)}.step{display:flex;justify-content:space-between;align-items:center;color:#796b8d;font-size:12px;font-weight:800;margin-bottom:10px}.track{height:8px;border-radius:99px;background:#eee8f4;overflow:hidden;margin-bottom:22px}.fill{height:100%;width:0;background:linear-gradient(90deg,var(--purple),var(--pink));border-radius:99px;transition:width .35s ease}
-    h2{font-size:22px;margin:0 0 6px;font-weight:900}.hint{color:var(--muted);font-size:13px;margin:0 0 18px}.names{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}.field label{display:block;font-size:12px;font-weight:800;color:#746783;margin-bottom:6px}.field input{width:100%;border:1.5px solid #e9e0f0;background:#fbf9fd;border-radius:14px;padding:13px 12px;font:700 14px 'Cairo',sans-serif;outline:none;color:var(--ink);min-width:0}.field input:focus{border-color:var(--pink);box-shadow:0 0 0 3px #ff4f911c}
-    .question{background:#faf7fc;border:1px solid #eee7f3;border-radius:18px;padding:15px;margin:13px 0}.qtitle{font-weight:900;font-size:15px;margin-bottom:12px}.answer-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.answer-box{min-width:0}.answer-box small{display:block;color:#887c9e;font-weight:800;font-size:11px;margin:0 0 6px}.choices{display:grid;gap:6px}.choice{border:1px solid #e8dfef;background:#fff;border-radius:11px;padding:9px 7px;font:700 12px 'Cairo',sans-serif;color:#625573;cursor:pointer;transition:.18s}.choice:hover{border-color:#d7a4c1;transform:translateY(-1px)}.choice.selected{background:#fff0f6;border-color:var(--pink);color:#c42e70;box-shadow:0 3px 12px #ff4f9118}
-    .btn{border:0;border-radius:15px;padding:14px 18px;width:100%;font:900 15px 'Cairo',sans-serif;cursor:pointer;transition:transform .18s,filter .18s}.btn:active{transform:scale(.98)}.primary{color:#fff;background:linear-gradient(100deg,var(--pink),#bb5bdb);box-shadow:0 10px 22px #e34a9633}.secondary{margin-top:9px;background:#f3edf7;color:#705d83}.btn:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}.note{text-align:center;color:#9689a4;font-size:11px;margin:15px 0 0}.hidden{display:none!important}
-    .result{text-align:center;padding-top:8px}.result .emoji{font-size:48px;animation:pop .6s ease}.result h2{font-size:25px;margin:8px 0}.names-result{color:#8a7b9a;font-weight:800;font-size:14px}.meter{width:190px;height:190px;border-radius:50%;margin:22px auto;display:grid;place-items:center;background:conic-gradient(var(--pink) var(--deg,0%),#f0e8f4 0);position:relative;box-shadow:0 10px 30px #e64d941c}.meter:before{content:'';position:absolute;inset:12px;border-radius:50%;background:#fff}.meter strong{position:relative;font-size:43px;color:#d63e83;font-weight:900}.result-msg{background:#fff4f8;border:1px solid #ffe0ec;border-radius:16px;padding:14px;color:#79506a;font-weight:700;font-size:14px;line-height:1.8}.result-actions{margin-top:16px}.footer{text-align:center;color:#c4b3d2;font-size:11px;margin-top:16px}.toast{min-height:18px;text-align:center;color:#c42e70;font-size:12px;font-weight:800;margin:8px 0}
-    @keyframes pop{0%{transform:scale(.5);opacity:0}75%{transform:scale(1.15)}100%{transform:scale(1);opacity:1}}@media(max-width:390px){.names{grid-template-columns:1fr}.answer-row{gap:7px}.choice{font-size:11px;padding:8px 4px}.panel{border-radius:23px}}
-    @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Love Match 💗</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;font-family:Tahoma,Arial,sans-serif;background:linear-gradient(135deg,#160d2b,#35134b 55%,#681d55);color:#fff;display:flex;align-items:center;justify-content:center;padding:20px}
+.card{width:min(100%,560px);background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(12px);border-radius:24px;padding:28px;box-shadow:0 18px 55px #0005}
+h1{text-align:center;margin:0 0 8px;color:#ffb7d5;font-size:2rem}.sub{text-align:center;color:#f4dce9;margin:0 0 24px;line-height:1.7}
+label{display:block;margin:18px 0 8px;font-weight:bold}input{width:100%;padding:13px;border:1px solid #ffffff55;border-radius:12px;background:#fff;color:#24132e;font-size:1rem}
+button{border:0;border-radius:13px;padding:13px 18px;font-size:1rem;font-weight:bold;cursor:pointer}
+.primary{width:100%;margin-top:22px;background:linear-gradient(90deg,#ff6da8,#d85bdb);color:white}
+.option{display:block;width:100%;margin:9px 0;text-align:right;background:#ffffff16;border:1px solid #ffffff38;color:#fff;transition:.2s}
+.option.selected{background:#ff70ad;color:#2b1231;border-color:#ffb5d2}
+.question{font-size:1.2rem;line-height:1.6;margin:18px 0}
+.progress{height:8px;background:#ffffff2b;border-radius:20px;overflow:hidden;margin:16px 0 22px}.bar{height:100%;background:#ff80b5;width:0;transition:.2s}
+.small{font-size:.9rem;color:#f5d8e8;text-align:center;line-height:1.7}
+.result{background:#ffffff14;border-radius:16px;padding:16px;margin:14px 0;text-align:center}
+.score{font-size:2rem;color:#ffb4d2;font-weight:bold}
+.hidden{display:none!important}
+</style>
 </head>
 <body>
-  <div class="float f1">💗</div><div class="float f2">✨</div><div class="float f3">💕</div><div class="float f4">💫</div>
-  <main class="wrap">
-    <header class="top"><div class="logo">💘</div><h1>Love <span>Match</span></h1><p>اختبروا التشابه بينكم… وشوفوا النتيجة!</p></header>
-    <section class="panel" aria-live="polite">
-      <div id="quiz">
-        <div class="step"><span id="stepLabel">البيانات والأسئلة</span><span id="progressLabel">0 / 5</span></div>
-        <div class="track"><div class="fill" id="progress"></div></div>
-        <h2>مين هيجرّب التحدي؟ 💞</h2><p class="hint">اكتبوا اسمين، وبعدها اختاروا إجابة كل شخص لكل سؤال.</p>
-        <div class="names">
-          <div class="field"><label for="name1">الشخص الأول</label><input id="name1" maxlength="18" placeholder="الاسم الأول" autocomplete="off"></div>
-          <div class="field"><label for="name2">الشخص الثاني</label><input id="name2" maxlength="18" placeholder="الاسم الثاني" autocomplete="off"></div>
-        </div>
-        <div id="questions"></div>
-        <div class="toast" id="toast"></div>
-        <button class="btn primary" id="calculate" disabled>احسبوا التوافق 💗</button>
-        <p class="note">للتسلية فقط — النتيجة مش مقياس حقيقي للمشاعر أو نجاح أي علاقة.</p>
-      </div>
-      <div id="result" class="result hidden">
-        <div class="emoji" id="resultEmoji">💖</div><h2 id="resultTitle">نتيجتكم ظهرت!</h2><div class="names-result" id="resultNames"></div>
-        <div class="meter" id="meter"><strong id="score">0%</strong></div>
-        <div class="result-msg" id="resultMessage"></div>
-        <div class="result-actions"><button class="btn primary" id="again">جرّبوا تاني 🔄</button><button class="btn secondary" id="share">شاركوا النتيجة</button></div>
-        <p class="note">التوافق الحقيقي بيظهر في الاحترام والتفاهم والتواصل 💜</p>
-      </div>
-    </section>
-    <div class="footer">صُنع بحب ✨ Love Match</div>
-  </main>
+<main class="card">
+  <h1>Love Match 💗</h1>
+  <p class="sub">7 أسئلة خفيفة تعرفكم مين عارف التاني أكتر!</p>
+  <section id="start">
+    <label for="one">اسم الشخص الأول</label><input id="one" maxlength="24" placeholder="مثلاً: سارة">
+    <label for="two">اسم الشخص التاني</label><input id="two" maxlength="24" placeholder="مثلاً: أحمد">
+    <button class="primary" onclick="begin()">يلا نبدأ 💕</button>
+    <p class="small">اللعبة للمرح فقط، ومش مقياس لقوة العلاقة.</p>
+  </section>
+  <section id="game" class="hidden">
+    <p id="phase" class="small"></p><div class="progress"><div id="bar" class="bar"></div></div>
+    <div id="question" class="question"></div><div id="options"></div>
+    <button class="primary" id="next" onclick="advance()" disabled>التالي</button>
+  </section>
+  <section id="handoff" class="hidden">
+    <h2 id="handoffTitle" style="text-align:center;color:#ffb7d5"></h2>
+    <p id="handoffText" class="sub"></p>
+    <button class="primary" onclick="continueAfterHandoff()">جاهز؟ ابدأ 💗</button>
+  </section>
+  <section id="results" class="hidden">
+    <h2 style="text-align:center;color:#ffb7d5">النتيجة النهائية 🎉</h2>
+    <div id="resultContent"></div>
+    <button class="primary" onclick="location.reload()">العبوا من جديد</button>
+  </section>
+</main>
 <script>
-  const prompts = [
-    {q:'لو عندكم يوم فاضي، تختاروا تعملوا إيه؟',a:['خروجة ومغامرة','قعدة هادية وفيلم','كل مرة حاجة مختلفة']},
-    {q:'إيه أهم حاجة في أي صداقة أو علاقة؟',a:['الصراحة والثقة','الاهتمام والدعم','الضحك والمرح']},
-    {q:'لما تختلفوا في الرأي، الأفضل إيه؟',a:['نتكلم ونوصل لحل','ناخد وقت ونهدى','نسمع بعض ونتفاهم']},
-    {q:'اختاروا الأجواء المفضلة ليكم:',a:['البحر والطبيعة','المدينة والأماكن الجديدة','البيت والراحة']},
-    {q:'إيه أكتر حاجة بتفرّحكم؟',a:['مفاجأة بسيطة','وقت حلو مع الناس','إنجاز هدف جديد']}
-  ];
-  const answers = prompts.map(()=>[null,null]);
-  const questions = document.getElementById('questions');
-  const n1=document.getElementById('name1'), n2=document.getElementById('name2');
-  const calculate=document.getElementById('calculate');
-  prompts.forEach((item,i)=>{
-    const card=document.createElement('div');card.className='question';
-    const title=document.createElement('div');title.className='qtitle';title.textContent=(i+1)+'. '+item.q;card.appendChild(title);
-    const row=document.createElement('div');row.className='answer-row';
-    [0,1].forEach(person=>{
-      const box=document.createElement('div');box.className='answer-box';
-      const label=document.createElement('small');label.textContent=person===0?'إجابة الشخص الأول':'إجابة الشخص الثاني';box.appendChild(label);
-      const choices=document.createElement('div');choices.className='choices';
-      item.a.forEach((answer,j)=>{const btn=document.createElement('button');btn.type='button';btn.className='choice';btn.textContent=answer;btn.addEventListener('click',()=>{answers[i][person]=j;[...choices.children].forEach(b=>b.classList.remove('selected'));btn.classList.add('selected');updateProgress();});choices.appendChild(btn);});
-      box.appendChild(choices);row.appendChild(box);
-    });card.appendChild(row);questions.appendChild(card);
-  });
-  function updateProgress(){const done=answers.filter(a=>a[0]!==null&&a[1]!==null).length;document.getElementById('progress').style.width=(done/prompts.length*100)+'%';document.getElementById('progressLabel').textContent=done+' / '+prompts.length;calculate.disabled=!(done===prompts.length&&n1.value.trim()&&n2.value.trim());}
-  n1.addEventListener('input',updateProgress);n2.addEventListener('input',updateProgress);
-  calculate.addEventListener('click',()=>{
-    if(!n1.value.trim()||!n2.value.trim()){document.getElementById('toast').textContent='اكتبوا الاسمين الأول ❤️';return;}
-    const matches=answers.filter(a=>a[0]===a[1]).length;const score=Math.round(matches/prompts.length*100);
-    document.getElementById('quiz').classList.add('hidden');document.getElementById('result').classList.remove('hidden');
-    document.getElementById('resultNames').textContent=n1.value.trim()+'  💗  '+n2.value.trim();
-    document.getElementById('score').textContent=score+'%';document.getElementById('meter').style.setProperty('--deg',(score*3.6)+'deg');
-    let title,msg,emoji;if(score===100){title='تطابق كامل!';msg='إجاباتكم متشابهة في كل الاختيارات. واضح إن بينكم نقاط مشتركة كتير!';emoji='🏆'}else if(score>=60){title='توافق جميل!';msg='عندكم حاجات كتير مشتركة، ومع اختلافاتكم ممكن تتعلموا من بعض.';emoji='💖'}else if(score>=40){title='فيه اختلافات لطيفة!';msg='مش لازم تتشابهوا في كل حاجة؛ الاختلاف ممكن يفتح كلام ويفهمكم بعض أكتر.';emoji='✨'}else{title='كل واحد له طابعه الخاص!';msg='اختياراتكم مختلفة، وده عادي جداً — المهم الاحترام والتفاهم.';emoji='🌈'}
-    document.getElementById('resultTitle').textContent=title;document.getElementById('resultMessage').textContent=msg;document.getElementById('resultEmoji').textContent=emoji;window.scrollTo({top:0,behavior:'smooth'});
-  });
-  document.getElementById('again').addEventListener('click',()=>{answers.forEach(a=>{a[0]=null;a[1]=null});document.querySelectorAll('.choice').forEach(b=>b.classList.remove('selected'));document.getElementById('result').classList.add('hidden');document.getElementById('quiz').classList.remove('hidden');document.getElementById('toast').textContent='';updateProgress();window.scrollTo({top:0,behavior:'smooth'});});
-  document.getElementById('share').addEventListener('click',async()=>{const text='نتيجة Love Match بين '+n1.value.trim()+' و'+n2.value.trim()+': '+document.getElementById('score').textContent+' 💗';try{if(navigator.share)await navigator.share({title:'Love Match',text});else if(navigator.clipboard){await navigator.clipboard.writeText(text);document.getElementById('resultMessage').textContent+=' — تم نسخ النتيجة للمشاركة!';}else{document.getElementById('resultMessage').textContent+=' — '+text;}}catch(e){}});
-  updateProgress();
+const questions = [
+ {q:"إيه أكتر أكلة بتحبها؟",a:["بيتزا","مكرونة","فراخ","حلويات"]},
+ {q:"إيه اللون المفضل عندك؟",a:["أسود","أزرق","وردي","أخضر"]},
+ {q:"إيه أكتر حاجة بتبسطك؟",a:["الخروج والفسح","قعدة مع ناس بحبهم","هدية مفاجأة","وقت هادي لنفسي"]},
+ {q:"إيه أكتر حاجة بتضايقك؟",a:["التجاهل","التأخير","الصوت العالي","عدم الوضوح"]},
+ {q:"بتفضل تقضي وقت فراغك إزاي؟",a:["أسمع مزيكا","أتفرج على فيلم","ألعب أو أمارس هواية","أخرج وأتمشى"]},
+ {q:"لو هتختار خروجة، تختار إيه؟",a:["كافيه هادي","مكان مفتوح","سينما","مكان فيه ألعاب وأنشطة"]},
+ {q:"لما تكون متضايق، إيه اللي بيريحك؟",a:["حد يسمعني","أقعد لوحدي شوية","كلمة حلوة وتشجيع","أعمل حاجة بحبها"]}
+];
+let names=[], phase=0, index=0, selected=-1, profiles=[[],[]], guesses=[[],[]];
+const $=id=>document.getElementById(id);
+function show(id){["start","game","handoff","results"].forEach(x=>$(x).classList.toggle("hidden",x!==id))}
+function begin(){
+ const a=$("one").value.trim(), b=$("two").value.trim();
+ if(!a||!b){alert("اكتبوا اسم الشخصين الأول");return}
+ names=[a,b]; phase=0;index=0;profiles=[[],[]];guesses=[[],[]];show("game");render();
+}
+function render(){
+ selected=-1;$("next").disabled=true;
+ const owner=phase===0?0:phase===2?1:null;
+ const guesser=phase===1?1:phase===3?0:null;
+ const isGuess=guesser!==null;
+ $("phase").textContent=isGuess?`${names[guesser]} بيحاول يخمّن إجابات ${names[owner===null?(phase===1?0:1):owner]}`:`${names[owner]} بيجاوب عن نفسه — خلي الإجابات سرية`;
+ $("bar").style.width=((index+1)/questions.length*100)+"%";
+ $("question").textContent=`${index+1} من 7: ${questions[index].q}`;
+ $("options").innerHTML="";
+ questions[index].a.forEach((answer,i)=>{
+   const btn=document.createElement("button");btn.className="option";btn.textContent=answer;
+   btn.onclick=()=>{selected=i;document.querySelectorAll(".option").forEach(x=>x.classList.remove("selected"));btn.classList.add("selected");$("next").disabled=false};
+   $("options").appendChild(btn);
+ });
+}
+function advance(){
+ if(selected<0)return;
+ if(phase===0)profiles[0][index]=selected;
+ if(phase===1)guesses[0][index]=selected;
+ if(phase===2)profiles[1][index]=selected;
+ if(phase===3)guesses[1][index]=selected;
+ index++;
+ if(index<7){render();return}
+ if(phase===0){phase=1;index=0;handoff(`${names[0]} خلّص إجاباتك`,`سلّموا الموبايل لـ ${names[1]} من غير ما تكشفوا إجابات ${names[0]}، ودلوقتي ${names[1]} هيخمّن.`);return}
+ if(phase===1){phase=2;index=0;handoff(`${names[1]} خلّص التخمين`,`دلوقتي ${names[1]} يجاوب عن نفسه. خلي الإجابات سرية.`);return}
+ if(phase===2){phase=3;index=0;handoff(`${names[1]} خلّص إجاباتك`,`سلّموا الموبايل لـ ${names[0]} من غير ما تكشفوا إجابات ${names[1]}، ودلوقتي ${names[0]} هيخمّن.`);return}
+ finish();
+}
+function handoff(title,text){$("handoffTitle").textContent=title;$("handoffText").textContent=text;show("handoff")}
+function continueAfterHandoff(){show("game");render()}
+function finish(){
+ const score0=guesses[0].filter((v,i)=>v===profiles[0][i]).length;
+ const score1=guesses[1].filter((v,i)=>v===profiles[1][i]).length;
+ const pct0=Math.round(score0/7*100),pct1=Math.round(score1/7*100);
+ let winner=pct0===pct1?"تعادل! أنتم الاتنين عارفين بعض بنفس الدرجة 💗":pct0>pct1?`${names[1]} عارف ${names[0]} أكتر! 🏆`:`${names[0]} عارف ${names[1]} أكتر! 🏆`;
+ $("resultContent").innerHTML=`<div class="result"><h3>${names[1]} في معرفة ${names[0]}</h3><div class="score">${pct0}%</div><p>${score0} من 7 إجابات صح</p></div><div class="result"><h3>${names[0]} في معرفة ${names[1]}</h3><div class="score">${pct1}%</div><p>${score1} من 7 إجابات صح</p></div><h3 style="text-align:center">${winner}</h3><p class="small">النتيجة للمرح والضحك، مش مقياس للمحبة أو الصداقة.</p>`;
+ show("results");
+}
 </script>
 </body>
 </html>
