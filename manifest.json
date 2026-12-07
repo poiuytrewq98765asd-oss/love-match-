@@ -1,0 +1,16 @@
+
+{
+  "name": "Love Match",
+  "short_name": "Love Match",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#ff1493",
+  "theme_color": "#ff1493",
+  "icons": [
+    {
+      "src": "./love_match_app_icon.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

@@ -1,0 +1,125 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <link rel="manifest" href="manifest.json">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Love Match ❤️</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: Arial;
+  background: linear-gradient(135deg,#240046,#9d174d,#ff477e);
+  color: white;
+}
+
+.container {
+  width: 90%;
+  max-width: 400px;
+  padding: 30px 22px;
+  text-align: center;
+  background: #ffffff25;
+  border-radius: 25px;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 10px 40px #0005;
+}
+
+input, button {
+  width: 100%;
+  padding: 14px;
+  margin: 10px 0;
+  border: none;
+  border-radius: 12px;
+  font-size: 17px;
+  text-align: center;
+}
+
+button {
+  background: #ff1744;
+  color: white;
+  font-weight: bold;
+}
+
+#result { display: none; margin-top: 20px; }
+
+#percentage {
+  font-size: 55px;
+  color: #ffb3c6;
+  font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>❤️ Love Match ❤️</h1>
+<p>اكتشف نسبة التوافق بين اسمين</p>
+
+<input id="name1" placeholder="الاسم الأول">
+<input id="name2" placeholder="الاسم الثاني">
+
+<button onclick="calculate()">احسب التوافق ❤️</button>
+
+<div id="result">
+<div id="percentage"></div>
+<h3 id="message"></h3>
+<p id="names"></p>
+</div>
+
+</div>
+
+<script>
+function calculate() {
+
+let n1 = document.getElementById("name1").value.trim();
+let n2 = document.getElementById("name2").value.trim();
+
+if (!n1 || !n2) {
+alert("اكتب الاسمين أولاً ❤️");
+return;
+}
+
+let text = [n1,n2].sort().join("|");
+let hash = 0;
+
+for(let i=0;i<text.length;i++) {
+hash = (hash * 31 + text.charCodeAt(i)) >>> 0;
+}
+let nameA = n1.replace(/\s/g, "");
+let nameB = n2.replace(/\s/g, "");
+
+let score;
+
+if (
+  (nameA === "محمد" && nameB === "مريم") ||
+  (nameA === "مريم" && nameB === "محمد")
+) {
+  score = 80 + (hash % 21);
+} else {
+  score = 5 + (hash % 96);
+}
+
+document.getElementById("result").style.display = "block";
+document.getElementById("percentage").textContent = score + "%";
+document.getElementById("names").textContent = n1 + " ❤️ " + n2;
+
+document.getElementById("message").textContent =
+score <= 50 ? "لا يوجد توافق 💔" :
+score <= 79 ? "توافق متوسط ❤️" :
+"توافق قوي جداً 💍";
+
+}
+</script>
+
+</body>
+</html>
