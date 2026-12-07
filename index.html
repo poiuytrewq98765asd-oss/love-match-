@@ -1,125 +1,93 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#160d2b">
+  <meta name="description" content="اختبار توافق ممتع بين شخصين — Love Match">
   <link rel="manifest" href="manifest.json">
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Love Match ❤️</title>
-
-<style>
-* { box-sizing: border-box; }
-
-body {
-  margin: 0;
-  min-height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-family: Arial;
-  background: linear-gradient(135deg,#240046,#9d174d,#ff477e);
-  color: white;
-}
-
-.container {
-  width: 90%;
-  max-width: 400px;
-  padding: 30px 22px;
-  text-align: center;
-  background: #ffffff25;
-  border-radius: 25px;
-  backdrop-filter: blur(12px);
-  box-shadow: 0 10px 40px #0005;
-}
-
-input, button {
-  width: 100%;
-  padding: 14px;
-  margin: 10px 0;
-  border: none;
-  border-radius: 12px;
-  font-size: 17px;
-  text-align: center;
-}
-
-button {
-  background: #ff1744;
-  color: white;
-  font-weight: bold;
-}
-
-#result { display: none; margin-top: 20px; }
-
-#percentage {
-  font-size: 55px;
-  color: #ffb3c6;
-  font-weight: bold;
-}
-</style>
+  <title>Love Match | اكتشفوا التوافق</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap');
+    :root{--pink:#ff4f91;--pink2:#ff78ad;--purple:#9b6cff;--ink:#211735;--muted:#887c9e;--card:rgba(255,255,255,.94)}
+    *{box-sizing:border-box} body{margin:0;min-height:100vh;font-family:'Cairo',Tahoma,Arial,sans-serif;color:#fff;background:radial-gradient(circle at 15% 15%,#5d286f 0,transparent 32%),radial-gradient(circle at 90% 85%,#7d245f 0,transparent 30%),linear-gradient(145deg,#160d2b,#29133f 55%,#41183f);overflow-x:hidden}
+    .float{position:fixed;opacity:.16;pointer-events:none;animation:float 8s ease-in-out infinite;font-size:24px}.f1{top:12%;left:8%}.f2{top:68%;left:5%;animation-delay:2s}.f3{right:7%;top:20%;animation-delay:3s}.f4{right:10%;bottom:8%;animation-delay:1s}@keyframes float{50%{transform:translateY(-22px) rotate(12deg)}}
+    .wrap{width:min(100% - 28px,570px);margin:0 auto;padding:28px 0 44px}.top{text-align:center;margin:10px 0 22px}.logo{width:64px;height:64px;border-radius:22px;display:grid;place-items:center;margin:0 auto 10px;background:linear-gradient(135deg,var(--pink),var(--purple));box-shadow:0 12px 35px #ff4f9144;font-size:30px}.top h1{font-size:clamp(28px,7vw,40px);margin:0;font-weight:900;letter-spacing:-1px}.top h1 span{color:#ff8ab7}.top p{color:#d8c9e5;margin:5px 0 0;font-size:14px}
+    .panel{background:var(--card);color:var(--ink);border:1px solid #ffffffaa;border-radius:28px;padding:clamp(19px,5vw,30px);box-shadow:0 24px 70px #09031366;backdrop-filter:blur(12px)}.step{display:flex;justify-content:space-between;align-items:center;color:#796b8d;font-size:12px;font-weight:800;margin-bottom:10px}.track{height:8px;border-radius:99px;background:#eee8f4;overflow:hidden;margin-bottom:22px}.fill{height:100%;width:0;background:linear-gradient(90deg,var(--purple),var(--pink));border-radius:99px;transition:width .35s ease}
+    h2{font-size:22px;margin:0 0 6px;font-weight:900}.hint{color:var(--muted);font-size:13px;margin:0 0 18px}.names{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}.field label{display:block;font-size:12px;font-weight:800;color:#746783;margin-bottom:6px}.field input{width:100%;border:1.5px solid #e9e0f0;background:#fbf9fd;border-radius:14px;padding:13px 12px;font:700 14px 'Cairo',sans-serif;outline:none;color:var(--ink);min-width:0}.field input:focus{border-color:var(--pink);box-shadow:0 0 0 3px #ff4f911c}
+    .question{background:#faf7fc;border:1px solid #eee7f3;border-radius:18px;padding:15px;margin:13px 0}.qtitle{font-weight:900;font-size:15px;margin-bottom:12px}.answer-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.answer-box{min-width:0}.answer-box small{display:block;color:#887c9e;font-weight:800;font-size:11px;margin:0 0 6px}.choices{display:grid;gap:6px}.choice{border:1px solid #e8dfef;background:#fff;border-radius:11px;padding:9px 7px;font:700 12px 'Cairo',sans-serif;color:#625573;cursor:pointer;transition:.18s}.choice:hover{border-color:#d7a4c1;transform:translateY(-1px)}.choice.selected{background:#fff0f6;border-color:var(--pink);color:#c42e70;box-shadow:0 3px 12px #ff4f9118}
+    .btn{border:0;border-radius:15px;padding:14px 18px;width:100%;font:900 15px 'Cairo',sans-serif;cursor:pointer;transition:transform .18s,filter .18s}.btn:active{transform:scale(.98)}.primary{color:#fff;background:linear-gradient(100deg,var(--pink),#bb5bdb);box-shadow:0 10px 22px #e34a9633}.secondary{margin-top:9px;background:#f3edf7;color:#705d83}.btn:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}.note{text-align:center;color:#9689a4;font-size:11px;margin:15px 0 0}.hidden{display:none!important}
+    .result{text-align:center;padding-top:8px}.result .emoji{font-size:48px;animation:pop .6s ease}.result h2{font-size:25px;margin:8px 0}.names-result{color:#8a7b9a;font-weight:800;font-size:14px}.meter{width:190px;height:190px;border-radius:50%;margin:22px auto;display:grid;place-items:center;background:conic-gradient(var(--pink) var(--deg,0%),#f0e8f4 0);position:relative;box-shadow:0 10px 30px #e64d941c}.meter:before{content:'';position:absolute;inset:12px;border-radius:50%;background:#fff}.meter strong{position:relative;font-size:43px;color:#d63e83;font-weight:900}.result-msg{background:#fff4f8;border:1px solid #ffe0ec;border-radius:16px;padding:14px;color:#79506a;font-weight:700;font-size:14px;line-height:1.8}.result-actions{margin-top:16px}.footer{text-align:center;color:#c4b3d2;font-size:11px;margin-top:16px}.toast{min-height:18px;text-align:center;color:#c42e70;font-size:12px;font-weight:800;margin:8px 0}
+    @keyframes pop{0%{transform:scale(.5);opacity:0}75%{transform:scale(1.15)}100%{transform:scale(1);opacity:1}}@media(max-width:390px){.names{grid-template-columns:1fr}.answer-row{gap:7px}.choice{font-size:11px;padding:8px 4px}.panel{border-radius:23px}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+  </style>
 </head>
-
 <body>
-
-<div class="container">
-
-<h1>❤️ Love Match ❤️</h1>
-<p>اكتشف نسبة التوافق بين اسمين</p>
-
-<input id="name1" placeholder="الاسم الأول">
-<input id="name2" placeholder="الاسم الثاني">
-
-<button onclick="calculate()">احسب التوافق ❤️</button>
-
-<div id="result">
-<div id="percentage"></div>
-<h3 id="message"></h3>
-<p id="names"></p>
-</div>
-
-</div>
-
+  <div class="float f1">💗</div><div class="float f2">✨</div><div class="float f3">💕</div><div class="float f4">💫</div>
+  <main class="wrap">
+    <header class="top"><div class="logo">💘</div><h1>Love <span>Match</span></h1><p>اختبروا التشابه بينكم… وشوفوا النتيجة!</p></header>
+    <section class="panel" aria-live="polite">
+      <div id="quiz">
+        <div class="step"><span id="stepLabel">البيانات والأسئلة</span><span id="progressLabel">0 / 5</span></div>
+        <div class="track"><div class="fill" id="progress"></div></div>
+        <h2>مين هيجرّب التحدي؟ 💞</h2><p class="hint">اكتبوا اسمين، وبعدها اختاروا إجابة كل شخص لكل سؤال.</p>
+        <div class="names">
+          <div class="field"><label for="name1">الشخص الأول</label><input id="name1" maxlength="18" placeholder="الاسم الأول" autocomplete="off"></div>
+          <div class="field"><label for="name2">الشخص الثاني</label><input id="name2" maxlength="18" placeholder="الاسم الثاني" autocomplete="off"></div>
+        </div>
+        <div id="questions"></div>
+        <div class="toast" id="toast"></div>
+        <button class="btn primary" id="calculate" disabled>احسبوا التوافق 💗</button>
+        <p class="note">للتسلية فقط — النتيجة مش مقياس حقيقي للمشاعر أو نجاح أي علاقة.</p>
+      </div>
+      <div id="result" class="result hidden">
+        <div class="emoji" id="resultEmoji">💖</div><h2 id="resultTitle">نتيجتكم ظهرت!</h2><div class="names-result" id="resultNames"></div>
+        <div class="meter" id="meter"><strong id="score">0%</strong></div>
+        <div class="result-msg" id="resultMessage"></div>
+        <div class="result-actions"><button class="btn primary" id="again">جرّبوا تاني 🔄</button><button class="btn secondary" id="share">شاركوا النتيجة</button></div>
+        <p class="note">التوافق الحقيقي بيظهر في الاحترام والتفاهم والتواصل 💜</p>
+      </div>
+    </section>
+    <div class="footer">صُنع بحب ✨ Love Match</div>
+  </main>
 <script>
-function calculate() {
-
-let n1 = document.getElementById("name1").value.trim();
-let n2 = document.getElementById("name2").value.trim();
-
-if (!n1 || !n2) {
-alert("اكتب الاسمين أولاً ❤️");
-return;
-}
-
-let text = [n1,n2].sort().join("|");
-let hash = 0;
-
-for(let i=0;i<text.length;i++) {
-hash = (hash * 31 + text.charCodeAt(i)) >>> 0;
-}
-let nameA = n1.replace(/\s/g, "");
-let nameB = n2.replace(/\s/g, "");
-
-let score;
-
-if (
-  (nameA === "محمد" && nameB === "مريم") ||
-  (nameA === "مريم" && nameB === "محمد")
-) {
-  score = 80 + (hash % 21);
-} else {
-  score = 5 + (hash % 96);
-}
-
-document.getElementById("result").style.display = "block";
-document.getElementById("percentage").textContent = score + "%";
-document.getElementById("names").textContent = n1 + " ❤️ " + n2;
-
-document.getElementById("message").textContent =
-score <= 50 ? "لا يوجد توافق 💔" :
-score <= 79 ? "توافق متوسط ❤️" :
-"توافق قوي جداً 💍";
-
-}
+  const prompts = [
+    {q:'لو عندكم يوم فاضي، تختاروا تعملوا إيه؟',a:['خروجة ومغامرة','قعدة هادية وفيلم','كل مرة حاجة مختلفة']},
+    {q:'إيه أهم حاجة في أي صداقة أو علاقة؟',a:['الصراحة والثقة','الاهتمام والدعم','الضحك والمرح']},
+    {q:'لما تختلفوا في الرأي، الأفضل إيه؟',a:['نتكلم ونوصل لحل','ناخد وقت ونهدى','نسمع بعض ونتفاهم']},
+    {q:'اختاروا الأجواء المفضلة ليكم:',a:['البحر والطبيعة','المدينة والأماكن الجديدة','البيت والراحة']},
+    {q:'إيه أكتر حاجة بتفرّحكم؟',a:['مفاجأة بسيطة','وقت حلو مع الناس','إنجاز هدف جديد']}
+  ];
+  const answers = prompts.map(()=>[null,null]);
+  const questions = document.getElementById('questions');
+  const n1=document.getElementById('name1'), n2=document.getElementById('name2');
+  const calculate=document.getElementById('calculate');
+  prompts.forEach((item,i)=>{
+    const card=document.createElement('div');card.className='question';
+    const title=document.createElement('div');title.className='qtitle';title.textContent=(i+1)+'. '+item.q;card.appendChild(title);
+    const row=document.createElement('div');row.className='answer-row';
+    [0,1].forEach(person=>{
+      const box=document.createElement('div');box.className='answer-box';
+      const label=document.createElement('small');label.textContent=person===0?'إجابة الشخص الأول':'إجابة الشخص الثاني';box.appendChild(label);
+      const choices=document.createElement('div');choices.className='choices';
+      item.a.forEach((answer,j)=>{const btn=document.createElement('button');btn.type='button';btn.className='choice';btn.textContent=answer;btn.addEventListener('click',()=>{answers[i][person]=j;[...choices.children].forEach(b=>b.classList.remove('selected'));btn.classList.add('selected');updateProgress();});choices.appendChild(btn);});
+      box.appendChild(choices);row.appendChild(box);
+    });card.appendChild(row);questions.appendChild(card);
+  });
+  function updateProgress(){const done=answers.filter(a=>a[0]!==null&&a[1]!==null).length;document.getElementById('progress').style.width=(done/prompts.length*100)+'%';document.getElementById('progressLabel').textContent=done+' / '+prompts.length;calculate.disabled=!(done===prompts.length&&n1.value.trim()&&n2.value.trim());}
+  n1.addEventListener('input',updateProgress);n2.addEventListener('input',updateProgress);
+  calculate.addEventListener('click',()=>{
+    if(!n1.value.trim()||!n2.value.trim()){document.getElementById('toast').textContent='اكتبوا الاسمين الأول ❤️';return;}
+    const matches=answers.filter(a=>a[0]===a[1]).length;const score=Math.round(matches/prompts.length*100);
+    document.getElementById('quiz').classList.add('hidden');document.getElementById('result').classList.remove('hidden');
+    document.getElementById('resultNames').textContent=n1.value.trim()+'  💗  '+n2.value.trim();
+    document.getElementById('score').textContent=score+'%';document.getElementById('meter').style.setProperty('--deg',(score*3.6)+'deg');
+    let title,msg,emoji;if(score===100){title='تطابق كامل!';msg='إجاباتكم متشابهة في كل الاختيارات. واضح إن بينكم نقاط مشتركة كتير!';emoji='🏆'}else if(score>=60){title='توافق جميل!';msg='عندكم حاجات كتير مشتركة، ومع اختلافاتكم ممكن تتعلموا من بعض.';emoji='💖'}else if(score>=40){title='فيه اختلافات لطيفة!';msg='مش لازم تتشابهوا في كل حاجة؛ الاختلاف ممكن يفتح كلام ويفهمكم بعض أكتر.';emoji='✨'}else{title='كل واحد له طابعه الخاص!';msg='اختياراتكم مختلفة، وده عادي جداً — المهم الاحترام والتفاهم.';emoji='🌈'}
+    document.getElementById('resultTitle').textContent=title;document.getElementById('resultMessage').textContent=msg;document.getElementById('resultEmoji').textContent=emoji;window.scrollTo({top:0,behavior:'smooth'});
+  });
+  document.getElementById('again').addEventListener('click',()=>{answers.forEach(a=>{a[0]=null;a[1]=null});document.querySelectorAll('.choice').forEach(b=>b.classList.remove('selected'));document.getElementById('result').classList.add('hidden');document.getElementById('quiz').classList.remove('hidden');document.getElementById('toast').textContent='';updateProgress();window.scrollTo({top:0,behavior:'smooth'});});
+  document.getElementById('share').addEventListener('click',async()=>{const text='نتيجة Love Match بين '+n1.value.trim()+' و'+n2.value.trim()+': '+document.getElementById('score').textContent+' 💗';try{if(navigator.share)await navigator.share({title:'Love Match',text});else if(navigator.clipboard){await navigator.clipboard.writeText(text);document.getElementById('resultMessage').textContent+=' — تم نسخ النتيجة للمشاركة!';}else{document.getElementById('resultMessage').textContent+=' — '+text;}}catch(e){}});
+  updateProgress();
 </script>
-
 </body>
 </html>
